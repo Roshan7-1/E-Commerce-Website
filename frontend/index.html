@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyStore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- TOAST -->
+<div id="toast">Added to Cart ✅</div>
+
+<!-- HEADER -->
+<header>
+  <h2>MyStore</h2>
+
+  <input
+    type="text"
+    id="search"
+    placeholder="Search products..."
+    onkeyup="searchProduct()"
+  >
+
+  <nav>
+    <a href="login.html">Login</a>
+    <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+  </nav>
+</header>
+
+<!-- CATEGORIES -->
+<div class="categories">
+  <span onclick="filterCategory('all')">All</span>
+  <span onclick="filterCategory('mobiles')">Mobiles</span>
+  <span onclick="filterCategory('fashion')">Fashion</span>
+  <span onclick="filterCategory('electronics')">Electronics</span>
+  <span onclick="filterCategory('home & kitchen')">Home & Kitchen</span>
+  <span onclick="filterCategory('shoes')">Shoes</span>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products"></div>
+
+<script src="script.js"></script>
+
+<!-- ================= CHECKOUT MODAL ================= -->
+<div id="checkoutModal" class="modal">
+
+  <div class="modal-box">
+
+    <span class="close-btn" onclick="closeCheckout()">✖</span>
+
+    <h2>Checkout</h2>
+
+    <!-- STEP 1 : ADDRESS -->
+    <div id="stepAddress">
+
+      <h3>Select Delivery Address</h3>
+
+      <input type="text" id="name" placeholder="Full Name">
+      <input type="text" id="mobile" placeholder="Mobile Number">
+      <input type="text" id="pincode" placeholder="Pincode">
+      <input type="text" id="city" placeholder="City">
+      <textarea id="address" placeholder="Full Address"></textarea>
+
+      <button class="primary-btn" onclick="goToPayment()">
+        Deliver Here
+      </button>
+
+    </div>
+
+    <!-- STEP 2 : PAYMENT -->
+    <div id="stepPayment" style="display:none">
+
+      <h3>Select Payment Method</h3>
+
+      <label class="pay-option">
+        <input type="radio" name="payment" value="cod">
+        <img src="https://img.icons8.com/fluency/48/cash-on-delivery.png"/>
+        <span>Cash on Delivery</span>
+      </label>
+
+      <label class="pay-option">
+        <input type="radio" name="payment" value="upi">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/UPI-Logo-vector.svg"/>
+        <span>UPI Payment</span>
+      </label>
+
+      <label class="pay-option">
+        <input type="radio" name="payment" value="card">
+        <img src="https://img.icons8.com/color/48/visa.png"/>
+        <span>Credit / Debit Card</span>
+      </label>
+
+      <button class="place-order-btn" onclick="placeOrder()">
+        Place Order
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

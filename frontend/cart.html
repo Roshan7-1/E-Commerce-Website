@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>MyStore</h2>
+  <nav>
+    <a href="index.html">Home</a>
+  </nav>
+</header>
+
+<h1 class="cart-title">Your Cart</h1>
+
+<div class="cart-container">
+
+  <!-- LEFT SIDE : CART ITEMS -->
+  <div class="cart-left" id="cartItems"></div>
+
+  <!-- RIGHT SIDE : ORDER SUMMARY -->
+  <div class="cart-right">
+    <h2>Order Summary</h2>
+    <h3 id="total">Subtotal: ₹0</h3>
+
+    <button class="checkout-btn" onclick="openCheckout()">
+      Proceed to Buy
+    </button>
+  </div>
+
+</div>
+
+<!-- ✅ CHECKOUT MODAL -->
+<div id="checkoutModal" class="modal">
+
+  <div class="modal-content">
+
+    <h2>Checkout</h2>
+
+    <!-- STEP 1 : ADDRESS -->
+    <div id="stepAddress">
+
+      <h3>Select Delivery Address</h3>
+
+      <input type="text" id="name" placeholder="Full Name">
+      <input type="text" id="mobile" placeholder="Mobile Number">
+      <input type="text" id="pincode" placeholder="Pincode">
+      <input type="text" id="city" placeholder="City">
+      <textarea id="address" placeholder="Full Address"></textarea>
+
+      <button onclick="goToPayment()">Deliver Here</button>
+
+    </div>
+
+    <!-- STEP 2 : PAYMENT -->
+    <div id="stepPayment" style="display:none">
+
+      <h3>Select Payment Method</h3>
+
+      <label><input type="radio" name="payment" value="cod"> Cash on Delivery</label><br>
+
+      <label><input type="radio" name="payment" value="upi"> UPI</label><br>
+
+      <label><input type="radio" name="payment" value="card"> Credit/Debit Card</label>
+
+      <button onclick="placeOrder()">Place Order</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="cart.js"></script>
+
+</body>
+</html>
